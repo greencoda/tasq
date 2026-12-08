@@ -2,7 +2,6 @@
 [![Go 1.22][goversion-badge]][goversion-url]
 [![Build Status][actions-badge]][actions-url]
 [![Go Coverage][gocoverage-badge]][gocoverage-url]
-[![Go Report card][goreportcard-badge]][goreportcard-url]
 
 <p align="center"><img src=".github/splash_image.png" width="500"></p>
 
@@ -83,7 +82,5 @@ TASQ_TEST_POSTGRES_DSN="postgres://user:pass@localhost:5432/db?sslmode=disable" 
 [actions-url]: https://github.com/greencoda/tasq/actions/workflows/main.yml
 [goversion-badge]: https://img.shields.io/badge/Go-1.22-%2300ADD8?logo=go
 [goversion-url]: https://golang.org/doc/go1.22
-[goreportcard-badge]: https://goreportcard.com/badge/github.com/greencoda/tasq
-[goreportcard-url]: https://goreportcard.com/report/github.com/greencoda/tasq
 [gocoverage-badge]: https://github.com/greencoda/tasq/wiki/coverage.svg
 [gocoverage-url]: https://raw.githack.com/wiki/greencoda/tasq/coverage.html
