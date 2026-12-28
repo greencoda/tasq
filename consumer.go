@@ -333,6 +333,9 @@ func (c *Consumer) requeueTask(ctx context.Context, task *Task) {
 }
 
 func (c *Consumer) getActiveTaskCount() int {
+	c.activeMutex.RLock()
+	defer c.activeMutex.RUnlock()
+
 	return len(c.activeTasks)
 }
 
@@ -343,6 +346,9 @@ func (c *Consumer) removeFromActiveTasks(task *Task) {
 }
 
 func (c *Consumer) getActiveTaskIDs() []uuid.UUID {
+	c.activeMutex.RLock()
+	defer c.activeMutex.RUnlock()
+
 	activeTaskIDs := make([]uuid.UUID, 0, len(c.activeTasks))
 
 	for taskID := range c.activeTasks {
@@ -374,7 +380,7 @@ func (c *Consumer) getPollOrdering() (Ordering, error) {
 }
 
 func (c *Consumer) getPollQuantity() int {
-	taskCapacity := c.maxActiveTasks - len(c.activeTasks)
+	taskCapacity := c.maxActiveTasks - c.getActiveTaskCount()
 
 	if c.pollLimit < taskCapacity {
 		return c.pollLimit
